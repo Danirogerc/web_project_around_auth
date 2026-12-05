@@ -1,0 +1,140 @@
+/* Main container for elements */
+.elements {
+  display: block;
+}
+
+.cards__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(361px, auto);
+  gap: 17px;
+}
+
+/* Individual element card */
+.element__element {
+  background-color: #ffffff;
+  border-radius: 10px;
+  width: 282px;
+  height: 361px;
+  position: relative;
+}
+
+/* Element image */
+.element__image {
+  width: 100%;
+  height: 282px;
+  border-radius: 10px 10px 0 0;
+  background-color: black;
+  object-fit: cover; /* Ensures image covers the area without distortion */
+}
+
+/* Element information container */
+.element__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px 0 21px;
+}
+
+/* Element title */
+.element__title {
+  color: #000000;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Like button – icon is <img> inside button (see Card.jsx) */
+.element__icono,
+.element__icono_active {
+  width: 21px;
+  height: 19px;
+  min-width: 21px;
+  min-height: 19px;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+}
+
+.element__icono-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none; /* Clicks go to button, not image */
+  filter: brightness(0); /* Black outline when not liked */
+}
+
+/* Liked state: filled black heart */
+.element__icono_active .element__icono-img {
+  filter: brightness(0);
+}
+
+/* Delete button */
+.element__delete {
+  width: 18px;
+  height: 19px;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  position: absolute;
+  top: 18px;
+  right: 15px;
+  transition: opacity 0.3s ease;
+}
+
+.element__delete-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.85));
+}
+
+.element__delete:hover {
+  opacity: 0.6;
+}
+
+/* Hover effect for icons */
+.element__icono:hover,
+.element__icono_active:hover {
+  opacity: 0.5;
+}
+
+/* Media query for mobile devices */
+@media screen and (max-width: 600px) {
+  .cards__list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    justify-items: center;
+  }
+
+  .element__element {
+    width: 100%;
+    max-width: 282px;
+  }
+
+  .element__image {
+    aspect-ratio: 1 / 1;
+  }
+}
+/* Media query for tablet devices */
+@media screen and (min-width: 601px) and (max-width: 768px) {
+  .cards__list {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(361px, auto);
+    row-gap: 17px;
+    column-gap: 17px;
+    justify-items: center;
+  }
+}

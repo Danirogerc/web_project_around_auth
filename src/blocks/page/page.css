@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  background-color: #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #ffffff;
+}
+
+.page {
+  margin: 45px 200px auto 200px;
+  font-family: "Inter", "Arial", "Sans-serif";
+  max-width: 880px;
+}
+@media screen and (max-width: 600px) {
+  .page {
+    margin: 19px auto;
+  }
+}
+/* Media query for tablet devices */
+@media screen and (min-width: 601px) and (max-width: 768px) {
+  .page {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+}
