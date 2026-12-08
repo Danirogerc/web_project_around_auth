@@ -4,7 +4,12 @@ import { api } from "../utils/api.js";
 import Header from "./Header/Header.jsx";
 import Main from "./Main/Main.jsx";
 import Footer from "./Footer/Footer.jsx";
-
+import { Navigate, Route, Routes } from "react-router-dom";
+import { ProtectedRoute } from "../utils/auth.js";
+import SignIn from "./Auth/SignIn.jsx";
+import SignUp from "./Auth/SignUp.jsx";
+const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+const [isAuthorized, setIsAuthorized] = useState(false);
 function App() {
   const [currentUser, setCurrentUser] = useState(null);
   const [popup, setPopup] = useState(null);
@@ -15,8 +20,15 @@ function App() {
   useEffect(() => {
     api
       .getUserInfo()
-      .then((userData) => setCurrentUser(userData))
-      .catch((err) => console.error("Error fetching user:", err));
+      .then((userData) => {
+        setCurrentUser(userData);
+        setIsAuthorized(true);
+      })
+      .catch((err) => {
+        console.error("Error fetching user:", err);
+        setIsAuthorized(false);
+      })
+      .finally(() => setIsCheckingAuth(false));
   }, []);
 
   useEffect(() => {
@@ -131,20 +143,35 @@ function App() {
     <CurrentUserContext.Provider
       value={{ currentUser, handleUpdateUser, handleUpdateAvatar }}
     >
-      <div className="page page__content">
-        <Header />
-        <Main
-          popup={popup}
-          onOpenPopup={handleOpenPopup}
-          onClosePopup={handleClosePopup}
-          cards={cards}
-          isLoading={isLoading}
-          onCardLike={handleCardLike}
-          onCardDelete={handleCardDelete}
-          onAddPlaceSubmit={handleAddPlaceSubmit}
+      <Routes>
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute
+              isCheckingAuth={isCheckingAuth}
+              isAuthorized={isAuthorized}
+            >
+              <div className="page page__content">
+                <Header />
+                <Main
+                  popup={popup}
+                  onOpenPopup={handleOpenPopup}
+                  onClosePopup={handleClosePopup}
+                  cards={cards}
+                  isLoading={isLoading}
+                  onCardLike={handleCardLike}
+                  onCardDelete={handleCardDelete}
+                  onAddPlaceSubmit={handleAddPlaceSubmit}
+                />
+                <Footer />
+              </div>
+            </ProtectedRoute>
+          }
         />
-        <Footer />
-      </div>
+        <Route path="*" element={<Navigate to="/signin" replace />} />
+      </Routes>
     </CurrentUserContext.Provider>
   );
 }
